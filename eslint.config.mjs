@@ -40,6 +40,7 @@ const
     "dist/**",
     "eslint.config.mjs",
     "fs-worker.js",
+    `**/*.fs-worker.js`,
     `${_project}.js`,
     `**/*.${_project}.js`,
     "man/**"

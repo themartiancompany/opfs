@@ -4,7 +4,7 @@
   "description":
     "Browser-compatible (OPFS) Node/Deno 'fs' module.",
   "version":
-    "2.0.15",
+    "2.0.16",
   "homepage":
     "https://github.com/themartiancompany/opfs",
   "license":
@@ -37,15 +37,11 @@
     "zip",
     "unzip"
   ],
-  "type":
-    "module",
   "files": [
     "AUTHORS.rst",
     "COPYING",
     "README.md",
     "dist",
-    "fs-worker",
-    "fs-worker.js",
     "fs-worker.webpack.config.cjs",
     "opfs",
     "package.json",
@@ -61,27 +57,21 @@
     "./opfs",
   "sideEffects":
     false,
-  "scripts": {
-    "lint":
-      "npx eslint .",
-    "prebuild":
-      "npm run lint",
-    "build-fs-worker":
-      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details",
-    "build-lib":
-      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details; mv 'opfs.js' 'dist/opfs'",
-    "build":
-      "npm install --save-dev; npm run lint; npm run build-fs-worker; npm run build-lib"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/themartiancompany/opfs.git"
   },
   "devDependencies": {
-    "@eslint/js":
-      "^10.0.1",
+    "crash-js-webpack":
+      "^0.0.53",
     "eslint":
       "^10.3.0",
+    "@eslint/js":
+      "^10.0.1",
+    "globals":
+      "^17.3.0",
+    "safely-serve":
+      "^0.0.14",
     "webpack":
       "^5.109.2",
     "webpack-cli":
@@ -95,8 +85,26 @@
     "opfs-tools":
       "0.7.4"
   },
+  "type":
+    "module",
   "overrides": {
     "opfs":
       "./opfs"
+  },
+  "scripts": {
+    "prebuild":
+      "npm run lint",
+    "build-fs-worker":
+      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details; cp fs-worker.js 'dist/opfs'",
+    "build-lib":
+      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details; mv 'opfs.js' 'dist/opfs'",
+    "build":
+      "npm install --save-dev; npm run lint; npm run build-fs-worker; npm run build-lib",
+    "lint":
+      "npx eslint .",
+    "publish-npm":
+      "npm run build && npm publish --access public",
+    "start":
+      "npx safely-serve -d 'dist/safely-serve'"
   }
 }

@@ -24,10 +24,15 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* eslint-disable
+     no-unused-vars */
+
 const
   _happy_opfs =
     await import(
       "happy-opfs");
+import * as happy_opfs from "happy-opfs";
+await happy_opfs;
 const
   _worker =
     await import(
@@ -52,20 +57,28 @@ const
 const
   _mkdtempSync =
     _happy_opfs.mkTempSync;
+/* global
+     mkdtempSync */
+const
+  mkdtempSync =
+    _mkdtempSync;
 
-_read_stream_create =
-  function
-    (_input_file,
-      _options) {
-    const
-      _file_obj =
-        _file(
-          _input_file);
+const
+  _read_stream_create =
+    function
+      (_input_file,
+        _options) {
+      _options =
+        "unused";
       const
-        _writer =
-          _file_obj.createReader();
-    return _writer;
-};
+        _file_obj =
+          _file(
+            _input_file);
+        const
+          _writer =
+            _file_obj.createReader();
+      return _writer;
+  };
 
 const
   createReadStream =
@@ -94,15 +107,14 @@ const
 function
   _fs_worker_new(
     _url) {
-  let
-    _fs_worker;
   if ( typeof _url === 'undefined' ) {
     _url =
       "fs-worker.js";
   }
-  _fs_worker =
-    new _worker(
-      _url);
+  const
+    _fs_worker =
+      new _worker(
+        _url);
   return _fs_worker;
 }
 
@@ -117,43 +129,45 @@ async function
     _worker_path,
     _buffer_length,
     _op_timeout) {
-  let
-    _agent,
-    _agent_connect,
-    _connect_opts,
-    _fs_worker;
-  if ( typeof _worker_path === 'undefined' ) {
+  if ( typeof(
+         _worker_path) == 'undefined' ) {
     _worker_path =
       "fs-worker.js";
   }
-  if ( typeof _buffer_length !== 'Number' ) {
+  if ( typeof(
+         _buffer_length) != 'number' ) {
     // SharedArrayBuffer size between
     // main thread and worker
     _buffer_length =
       10 * 1024 * 1024;
   }
-  if ( typeof _buffer_length !== 'Number' ) {
+  if ( typeof(
+         _op_timeout) != 'number' ) {
     // SharedArrayBuffer size between
     // main thread and worker
     _op_timeout =
       10 * 1024 * 1024;
   }
-  _agent_connect =
-    _happy_opfs.connectSyncAgent;
-  _fs_worker =
-    _fs_worker_new(
-      _worker_path);
-  _connect_opts = {
-    worker:
-      _fs_worker,
-    bufferLength:
-      _buffer_length,
-    opTimeout:
-      _op_timeout
-  }
-  _agent =
-    _agent_connect(
-      _connect_opts);
+  const
+    _agent_connect =
+      _happy_opfs.connectSyncAgent;
+  const
+    _fs_worker =
+      _fs_worker_new(
+        _worker_path);
+  const
+    _connect_opts = {
+      worker:
+        _fs_worker,
+      bufferLength:
+        _buffer_length,
+      opTimeout:
+        _op_timeout
+    };
+  const
+    _agent =
+      _agent_connect(
+        _connect_opts);
   return _agent;
 }
 
@@ -169,10 +183,11 @@ function
   const
     _read_dir =
       _happy_opfs.readDirSync;
-  _return =
-    _read_dir.apply(
-      null,
-      [_args]).unwrap();
+  const
+    _return =
+      _read_dir.apply(
+        null,
+        [_args]).unwrap();
   return _return;
 }
 
@@ -188,10 +203,11 @@ function
   const
     _rename =
       _happy_opfs.moveSync;
-  _return =
-    _rename.apply(
-      null,
-      _args).unwrap();
+  const
+    _return =
+      _rename.apply(
+        null,
+        _args).unwrap();
   return _return;
 }
 
@@ -207,10 +223,11 @@ function
   const
     _rm =
       _happy_opfs.removeSync;
-  _return =
-    _rm.apply(
-      null,
-      _args).unwrap();
+  const
+    _return =
+      _rm.apply(
+        null,
+        _args).unwrap();
   return _return;
 }
 
@@ -224,16 +241,24 @@ function
   _chmod_async(
     _file,
     _mode) {
-  // TODO
-  true;
+  const
+    _msg =
+      `chmod '${_mode}' on ` +
+      `'${_file}'.`;
+  console.log(
+    _msg);
 }
 
 function
   _chmod_sync(
     _file,
     _mode) {
-  // TODO
-  true;
+  const
+    _msg =
+      `chmod '${_mode}' on ` +
+      `'${_file}'.`;
+  console.log(
+    _msg);
 }
 
 /* global
@@ -259,7 +284,8 @@ async function
   _chown(
     _file,
     _mode) {
-  true;
+  console.log(
+    _file);
 }
 
 /* global
@@ -294,11 +320,12 @@ async function
     _args) {
       const
         _copy =
-          _happy_opfs.copySync;
-      _return =
-        _copy.apply(
-          null,
-          [ _args ]).unwrap();
+          _fs_module.copySync;
+      const
+        _return =
+          _copy.apply(
+            null,
+            [ _args ]).unwrap();
       return _return;
     };
   return _copy_sync;
@@ -335,11 +362,14 @@ const
   cpSync =
     _happy_opfs.cpSync;
 
-var
-  _function;
-for ( _function of Object.keys(_happy_opfs) ) {
-  export { _function };
-}
+export default happy_opfs;
+
+export * from "happy-opfs";
+// var
+//   _function;
+// for ( _function of Object.keys(_happy_opfs) ) {
+//   export { _function };
+// }
 export {
   chmod, 
   chmodSync,
@@ -356,45 +386,45 @@ export {
   mkdtemp,
   mkdtempSync,
   readdirSync,
-  renameSync;
-  rmSync;
+  renameSync,
+  rmSync
 };
 
 // Common Javascript exports
 
-module.exports =
-  _happy_opfs;
-module.exports.chmod =
-  chmod;
-module.exports.chmodSync =
-  chmodSync;
-module.exports.chown =
-  _chown;
-module.exports.chownSync =
-  chownSync;
-module.exports.copyFile =
-  _happy_opfs.copy;
-module.exports.copyFileSync =
-  _copy_sync;
-module.exports.cp =
-  _happy_opfs.copy;
-module.exports.cpSync =
-  _copy_sync;
-module.exports.createReadStream =
-  _createReadStreame;
- module.exports.createWriteStream =
-   createWriteStream;
-module.exports.fsWorkerNew =
-  fsWorkerNew;
-module.exports.fsWorkerStart =
-  fsWorkerStart;
-module.exports.mkdtemp =
-  mkdtemp;
-module.exports.mkdtempSync =
-  mkdtempSync;
-module.exports.readdirSync =
-  readdirSync;
-module.exports.renameSync =
-  renameSync;
-module.exports.rmSync =
-  rmSync;
+// module.exports =
+//   _happy_opfs;
+// module.exports.chmod =
+//   chmod;
+// module.exports.chmodSync =
+//   chmodSync;
+// module.exports.chown =
+//   _chown;
+// module.exports.chownSync =
+//   chownSync;
+// module.exports.copyFile =
+//   _happy_opfs.copy;
+// module.exports.copyFileSync =
+//   _copy_sync;
+// module.exports.cp =
+//   _happy_opfs.copy;
+// module.exports.cpSync =
+//   _copy_sync;
+// module.exports.createReadStream =
+//   _createReadStreame;
+//  module.exports.createWriteStream =
+//    createWriteStream;
+// module.exports.fsWorkerNew =
+//   fsWorkerNew;
+// module.exports.fsWorkerStart =
+//   fsWorkerStart;
+// module.exports.mkdtemp =
+//   mkdtemp;
+// module.exports.mkdtempSync =
+//   mkdtempSync;
+// module.exports.readdirSync =
+//   readdirSync;
+// module.exports.renameSync =
+//   renameSync;
+// module.exports.rmSync =
+//   rmSync;
