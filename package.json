@@ -4,7 +4,7 @@
   "description":
     "Browser-compatible (OPFS) Node/Deno 'fs' module.",
   "version":
-    "2.0.16",
+    "2.0.18",
   "homepage":
     "https://github.com/themartiancompany/opfs",
   "license":
@@ -97,7 +97,7 @@
     "build-fs-worker":
       "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details; cp fs-worker.js 'dist/opfs'",
     "build-lib":
-      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details; mv 'opfs.js' 'dist/opfs'",
+      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details; cp -v 'opfs.js' 'dist/opfs'",
     "build":
       "npm install --save-dev; npm run lint; npm run build-fs-worker; npm run build-lib",
     "lint":
@@ -105,6 +105,6 @@
     "publish-npm":
       "npm run build && npm publish --access public",
     "start":
-      "npx safely-serve -d 'dist/safely-serve'"
+      "npx safely-serve -d 'dist/opfs'"
   }
 }

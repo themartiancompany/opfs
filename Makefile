@@ -34,7 +34,7 @@ USR_DIR=$(DESTDIR)$(PREFIX)
 BIN_DIR=$(DESTDIR)$(PREFIX)/bin
 LIB_DIR=$(DESTDIR)$(PREFIX)/lib/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
-NODE_DIR=$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)
+NODE_DIR=$(DESTDIR)$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_PROJECT_NPM)
 BUILD_NPM_DIR=build
 
 _MAKE_EXE=\
@@ -224,7 +224,7 @@ install-scripts:
 
 	if [[ "$(_NPM)" == "false" ]]; then \
 	  $(_INSTALL_DIR) \
-	    "$(LIB_DIR)"; \
+	    "$(LIB_DIR)/nodejs"; \
 	  cp \
 	    -r \
 	    $$(printf \
@@ -234,21 +234,31 @@ install-scripts:
 	              jq \
 	                --raw-output \
 	                '.files[]')) \
-	    "$(LIB_DIR)"; \
+	    "$(LIB_DIR)/nodejs"; \
+	  if [[ ! -s "$(LIB_DIR)/nodejs/node_modules" ]]; then \
+	    $(_MAKE_LINK) \
+	      "$(DESTDIR)$(PREFIX)/lib/node_modules" \
+	      "$(LIB_DIR)/nodejs/node_modules"; \
+	  fi; \
 	  rm \
 	    -rf \
-            "$(NODE_DIR)"; \
+            "$(NODE_DIR)" \
+	    "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)"; \
 	  $(_INSTALL_DIR) \
 	    "$$(dirname \
 	          "$(NODE_DIR)")"; \
-	  $(_MAKE_LINK) \
-	    "$(LIB_DIR)" \
-	    "$(NODE_DIR)" || \
-	    true; \
-	  $(_MAKE_LINK) \
-	    "$(LIB_DIR)" \
-	    "$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
-	    true; \
+	  if [[ ! -s "$(NODE_DIR)" ]]; then \
+	    $(_MAKE_LINK) \
+	      "$(LIB_DIR)/nodejs" \
+	      "$(NODE_DIR)" || \
+	      true; \
+	  fi; \
+	  if [[ ! -s "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" ]]; then \
+	    $(_MAKE_LINK) \
+	      "$(LIB_DIR)/nodejs" \
+	      "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
+	      true; \
+	  fi; \
 	elif [[ "$(_NPM)" == "true" ]]; then \
 	  make \
 	    install-npm; \
@@ -282,4 +292,16 @@ install-man:
 	  "man/$(_PROJECT).1.rst" \
 	  "$(MAN_DIR)/man1/$(_PROJECT).1"
 
-.PHONY: check build-docs build-man build-npm install install-man install-npm publish-npm shellcheck
+uninstall-scripts:
+
+	rm \
+	  -rf \
+	  "$(LIB_DIR)" \
+	  "$(NODE_DIR)"
+
+uninstall-man:
+
+	rm \
+	  "$(MAN_DIR)/man1/$(_PROJECT).1"
+
+.PHONY: check build-docs build-man build-npm install install-man install-npm publish-npm shellcheck uninstall-scripts
