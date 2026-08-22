@@ -22,6 +22,7 @@
 PREFIX ?= /usr/local
 _NAMESPACE=themartiancompany
 _PROJECT=opfs
+_PROJECT_NPM=$(_PROJECT)
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 USR_DIR=$(DESTDIR)$(PREFIX)
 BIN_DIR=$(DESTDIR)$(PREFIX)/bin
@@ -53,7 +54,8 @@ NPM_FILES=\
   "fs-worker" \
   "fs-worker.webpack.config.cjs" \
   "$(_PROJECT)" \
-  "package.json"
+  "package.json" \
+  "webpack.config.cjs"
 SCRIPT_FILES=\
   $(wildcard \
       $(_PROJECT)/*)
