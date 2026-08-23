@@ -29,14 +29,23 @@
 
 const
   _fs =
-    require(
-      "opfs");
-_sync_agent =
-  _fs.startSyncAgent;
+    await import(
+      "./opfs");
+const
+  _sync_agent =
+    _fs.startSyncAgent;
 
-module.exports = {
-  _sync_agent:
-    _sync_agent
+// ES exports
+
+export {
+  _sync_agent
 };
+
+// Common Javascript exports
+
+// module.exports = {
+//   _sync_agent:
+//     _sync_agent
+// };
 
 _sync_agent();
