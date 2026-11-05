@@ -4,7 +4,7 @@
   "description":
     "Browser-compatible (OPFS) Node/Deno 'fs' module.",
   "version":
-    "2.0.21",
+    "2.0.24",
   "homepage":
     "https://github.com/themartiancompany/opfs",
   "license":
@@ -63,16 +63,20 @@
     "url": "git+https://github.com/themartiancompany/opfs.git"
   },
   "devDependencies": {
+    "compression":
+      "^1.8.2",
     "crash-js-webpack":
-      "^0.0.74",
+      "^0.0.83",
     "eslint":
-      "^10.9.0",
+      "^10.14.0",
     "@eslint/js":
       "^10.0.1",
     "globals":
       "^17.3.0",
+    "minimatch":
+      "^11.0.4",
     "safely-serve":
-      "^0.0.21",
+      "^0.0.25",
     "webpack":
       "^5.109.2",
     "webpack-cli":
@@ -82,13 +86,17 @@
   },
   "dependencies": {
     "happy-opfs":
-      "npm:@themartiancompany/happy-opfs@^1.8.12",
+      "npm:@themartiancompany/happy-opfs@^1.8.16",
     "opfs-tools":
       "0.7.4"
   },
   "type":
     "module",
   "overrides": {
+    "compression":
+      "^1.8.2",
+    "minimatch":
+      "^11.0.4",
     "opfs":
       "./opfs"
   },
