@@ -241,6 +241,9 @@ const
 const
   rmdir =
     _rm_sync;
+const
+  rmdirSync =
+    _rm_sync;
 
 function
   _chmod_async(
@@ -393,6 +396,7 @@ export {
   readdirSync,
   renameSync,
   rmdir,
+  rmdirSync,
   rmSync
 };
 
@@ -433,6 +437,8 @@ export {
 // module.exports.renameSync =
 //   renameSync;
 // module.exports.rmdir =
+//   rmSync;
+// module.exports.rmdirSync =
 //   rmSync;
 // module.exports.rmSync =
 //   rmSync;
