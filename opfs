@@ -405,6 +405,7 @@ function
         _msg);
       throw _msg;
     }
+  }
   else if ( _path_type === "number" ) {
     true;
   }
@@ -450,7 +451,6 @@ const
     _realpath_sync;
 
 export default happy_opfs;
-
 export * from "happy-opfs";
 // var
 //   _function;
