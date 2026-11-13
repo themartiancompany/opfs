@@ -41,6 +41,14 @@ const
   _opfs_tools =
     await import(
       "opfs-tools");
+const
+  _path_module =
+    await import(
+      "@std/path");
+const
+  _path_resolve =
+    _path_module.resolve;
+
 /* global
      _file */
 const
@@ -370,6 +378,77 @@ const
   cpSync =
     _happy_opfs.cpSync;
 
+function
+  _realpath_sync(
+    _path) {
+  let
+    _msg,
+    _output;
+  const
+    _path_type =
+      typeof(
+        _path);
+  if ( _path_type === "undefined" ) {
+    _msg =
+      "Input path undefined. " +
+      "A path is a non-empty string.";
+    console.error(
+      _msg);
+    throw _msg;
+  }
+  else if ( _path_type === "string" ) {
+    if ( _path.length < 1 ) {
+      _msg =
+        "Input path is an empty string. " +
+        "A path is a non-empty string.";
+      console.error(
+        _msg);
+      throw _msg;
+    }
+  else if ( _path_type === "number" ) {
+    true;
+  }
+  else {
+    _msg =
+      `Unknown type '${_path_type}' ` +
+      "for input path. Expected type is " +
+      "string.";
+    throw _msg;
+  }
+  // No symbolic links are defined in
+  // OPFS nor I am gonna implement
+  // now, so the 'resolve' function
+  // from the 'path' module should
+  // work the same as 'realpath' in
+  // browsers.
+  const
+    _resolve_args = [
+      _path
+    ];
+  try {
+    output =
+      _path_resolve.apply(
+        null,
+        _resolve_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_path_resolve' " +
+      "with arguments:"
+    console.error(
+      _msg);
+    console.error(
+      _resolve_args);
+    throw _error;
+  }
+  return _output;
+}
+
+const
+  realpathSync =
+    _realpath_sync;
+
 export default happy_opfs;
 
 export * from "happy-opfs";
@@ -394,6 +473,7 @@ export {
   mkdtemp,
   mkdtempSync,
   readdirSync,
+  realpathSync,
   renameSync,
   rmdir,
   rmdirSync,
@@ -434,6 +514,8 @@ export {
 //   mkdtempSync;
 // module.exports.readdirSync =
 //   readdirSync;
+// module.exports.realpathSync =
+//   _realpath_sync;
 // module.exports.renameSync =
 //   renameSync;
 // module.exports.rmdir =

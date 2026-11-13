@@ -4,7 +4,7 @@
   "description":
     "Browser-compatible (OPFS) Node/Deno 'fs' module.",
   "version":
-    "2.0.25",
+    "2.0.26",
   "homepage":
     "https://github.com/themartiancompany/opfs",
   "license":
@@ -66,7 +66,7 @@
     "compression":
       "^1.8.2",
     "crash-js-webpack":
-      "^0.0.85",
+      "^0.0.86",
     "eslint":
       "^10.14.0",
     "@eslint/js":
