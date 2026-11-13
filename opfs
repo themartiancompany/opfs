@@ -427,7 +427,7 @@ function
       _path
     ];
   try {
-    output =
+    _output =
       _path_resolve.apply(
         null,
         _resolve_args);
@@ -436,11 +436,13 @@ function
     _error) {
     _msg =
       "Error running '_path_resolve' " +
-      "with arguments:"
+      "with arguments:";
     console.error(
       _msg);
     console.error(
       _resolve_args);
+    console.error(
+      _error);
     throw _error;
   }
   return _output;
