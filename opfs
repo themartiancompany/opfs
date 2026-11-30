@@ -319,13 +319,44 @@ const
 async function
   _copy_sync_get(
     _fs_module) {
+  let
+    _fs_module_get;
+  _fs_module_get =
+    false;
   const
     _fs_module_type =
       typeof(
         _fs_module);
   if ( _fs_module_type === "undefined" ||
-       _fs_module === "" ||
-       _fs_module === {} ) {
+       _fs_module === "" ) {
+    _fs_module_get =
+      true;
+  }
+  else if ( _fs_module_type === "object" ) {
+    if ( _fs_module === null ) {
+      _fs_module_get =
+        true;
+    }
+    else {
+      const
+        _fs_module_keys =
+          Object.keys(
+            _fs_module);
+      if ( _fs_module_keys.length < 1 ) {
+        _fs_module_get =
+          true;
+      }
+    }
+  }
+  else if ( _fs_module_type === "string" ) {
+    _fs_module_get =
+      true;
+  }
+  else {
+    _fs_module_get =
+      true;
+  }
+  if ( _fs_module_get ) {
     _fs_module =
       await import(
         "happy-opfs");
