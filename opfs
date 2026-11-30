@@ -323,9 +323,9 @@ async function
     _fs_module_type =
       typeof(
         _fs_module);
-  if ( _fs_module_type == "undefined" ||
-       _fs_module == "" ||
-       _fs_module == {} ) {
+  if ( _fs_module_type === "undefined" ||
+       _fs_module === "" ||
+       _fs_module === {} ) {
     _fs_module =
       await import(
         "happy-opfs");
